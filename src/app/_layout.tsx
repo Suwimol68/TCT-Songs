@@ -1,16 +1,57 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import React from 'react';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { Platform } from "react-native";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar
+        style="light"
+        translucent
+        backgroundColor="transparent"
+      />
+
+      <Stack
+        initialRouteName="index"
+        screenOptions={{
+          // ซ่อน Header ของ Expo Router
+          headerShown: false,
+
+          // พื้นหลังหลักของทุกหน้า
+          contentStyle: {
+            backgroundColor: "#F7E8C9",
+          },
+
+          // Animation
+          animation:
+            Platform.OS === "ios"
+              ? "default"
+              : "slide_from_right",
+
+          animationDuration: 300,
+
+          // Gesture
+          gestureEnabled: true,
+          fullScreenGestureEnabled: true,
+
+          // Presentation
+          presentation: "card",
+        }}
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            animation: "fade",
+          }}
+        />
+
+        <Stack.Screen
+          name="preview"
+          options={{
+            animation: "slide_from_right",
+          }}
+        />
+      </Stack>
+    </>
   );
 }
